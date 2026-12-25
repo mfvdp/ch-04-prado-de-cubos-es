@@ -333,9 +333,11 @@ function decodificarProgreso(datos: Buffer): boolean {
     let x = datos.getNumber(NumberFormat.UInt16LE, 6)
     let y = datos.getNumber(NumberFormat.UInt16LE, 8)
     let z = datos.getNumber(NumberFormat.UInt16LE, 10)
+    // Al saltar desde el bloque más alto, el personaje está un momento por encima del mundo. Un mundo guardado justo
+    // entonces también vale.
     if (x < JUGADOR_MEDIO_ANCHO || z < JUGADOR_MEDIO_ANCHO ||
         x >= MUNDO_ANCHO * UNIDAD - JUGADOR_MEDIO_ANCHO || z >= MUNDO_ANCHO * UNIDAD - JUGADOR_MEDIO_ANCHO ||
-        y < UNIDAD || y > MUNDO_ALTO * UNIDAD ||
+        y < UNIDAD || y > (MUNDO_ALTO + 2) * UNIDAD ||
         datos.getNumber(NumberFormat.UInt16LE, 12) >= 62832 ||
         datos.getNumber(NumberFormat.UInt16LE, 14) > 24000) return false
     for (let i = 0; i < bolsa.length; i++) {

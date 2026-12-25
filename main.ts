@@ -106,7 +106,7 @@ function iniciarJuego() {
     avisar(tienePico ? "¡Pico listo! ¡Adelante!" : "MENU: fabrica tu pico")
 }
 function despuesDelCine() {
-    music.stopAllSounds()
+    silenciar()
     if (cineRepetido) {
         cineRepetido = false
         iniciarJuego()
@@ -177,11 +177,11 @@ function ejecutarFilaMenu() {
         cineRepetido = true
         botonesBloqueados = true
         ultimoCapituloCine = -1
-        music.stopAllSounds()
+        silenciar()
         cinePreparar()
     } else if (filaMenu == 9) {
         sonidoActivo = !sonidoActivo
-        if (!sonidoActivo) music.stopAllSounds()
+        if (!sonidoActivo) silenciar()
     } else if (filaMenu == 11) {
         // El volumen solo se guarda al cerrar el menú (actualizarJuego mira volumenSinGuardar), no en cada pulsación.
         music.setVolume(music.volume() >= 255 ? 0 : Math.min(255, music.volume() + 64))
@@ -204,7 +204,7 @@ controller.menu.onEvent(ControllerButtonEvent.Pressed, function () {
     if (ahora < menuQuietoHastaMs) return
     if (!cineTerminado) {
         cineSaltar()
-        music.stopAllSounds()
+        silenciar()
         cineRepetido = false
         iniciarJuego()
         menuQuietoHastaMs = ahora + PANTALLA_QUIETA_MS
@@ -230,7 +230,7 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
         // Una pulsación salta una estación: vuelo -> tarjeta -> título -> práctica o imagen del título; tras “Ver
         // introducción” en la mesa de trabajo, se pasa después directamente al juego.
         if (pasarEstacionSiguiente()) {
-            music.stopAllSounds()
+            silenciar()
             if (cineTerminado) despuesDelCine()
         }
     } else if (practicaActiva && practicaAlFinal) terminarPractica(true)
